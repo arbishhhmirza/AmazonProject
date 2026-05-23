@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Page</title>
+  <style>
+    /* Set the background image to cover the entire page */
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url("{{ url_for('static', filename='images/background.jpg') }}");;
+      background-size: cover;        /* make the image cover entire background */
+      background-position: center;   /* center the image */
+      background-repeat: no-repeat;  /* prevent tiling */
+      height: 100vh;                 /* full viewport height */
+      font-family: Arial, sans-serif;
+    }
+  
+    /* Centered container box for login form */
+ .login-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  position: absolute;
+  top: 55%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  width: 450px;
+  max-width: 90%;
+  
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+
+/* Hover effect for subtle lift and deeper shadow */
+.login-box:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%) scale(1.03);
+  cursor: pointer;
+}
+
+/* Style inputs inside the box */
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1.8px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Input focus glow */
+.login-box input[type="text"]:focus,
+.login-box input[type="password"]:focus {
+  border-color: #3a86ff;
+  box-shadow: 0 0 8px rgba(58, 134, 255, 0.6);
+  outline: none;
+}
+
+/* Stylish button */
+.login-box button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px 15px;
+  background-color: #3a86ff;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Button hover */
+.login-box button:hover {
+  background-color: #265dff;
+  box-shadow: 0 5px 15px rgba(38, 93, 255, 0.6);
+}
+.login-box {
+  font-family: "Times New Roman", Times, serif;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <!-- Put your existing login form here -->
+    <form action="/login" method="POST">
+      <center><h2>Login</h2></center>
+      <div>
+        <label for="username">Username</label><br />
+        <input type="text" id="username" name="username" required />
+      </div>
+      <div style="margin-top: 10px;">
+        <label for="password">Password</label><br />
+        <input type="password" id="password" name="password" required />
+      </div>
+      <div style="margin-top: 20px;">
+        <button type="submit">Login</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

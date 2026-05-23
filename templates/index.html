@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+	<a href="{{ url_for('show_cart') }}">
+  <button style="position: absolute; top: 20px; right: 20px; padding: 10px 20px; background-color: white; color: black; border: none; border-radius: 5px; cursor: pointer;">
+    <b>🛒 View Cart</b>
+  </button>
+</a>
+
+    <div class="navbar">
+        <h1>Most Bought Products</h1>
+    </div>
+<div style="text-align: center; margin: 20px;">
+  <a href="{{ url_for('show_all_categories') }}" class="btn btn-primary" style="padding: 10px 20px; font-size: 16px;">
+    Browse Categories
+  </a>
+</div>
+
+    <div class="filter-bar">
+	<form action="{{ url_for('home') }}" method="get">
+  <input type="text" name="search" placeholder="Search for products..." class="form-control">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+        <a href="/most_bought" class="filter-button">Most Bought</a>
+        <a href="{{ url_for('home') }}" class="btn btn-primary">Top Rated</a>
+
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="card">
+<img src="{{ product.img_link }}" alt="{{ product.product_name }}"
+     onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=No+Image';"
+     width="150" height="150">
+            <h4>{{ product.product_name }}</h4>
+            {% if product.discounted_price %}
+                <p><strong>₹{{ '%.0f' % product.discounted_price }}</strong></p>
+            {% else %}
+                <p><strong>N/A</strong></p>
+            {% endif %}
+            <p>⭐ {{ product.rating }}</p>
+            <div class="card-buttons">
+                <a href="/recommend_product?name={{ product.product_name }}" class="btn">Recommend Similar</a>
+                <form method="POST" action="{{ url_for('add_to_cart') }}">
+    <input type="hidden" name="product_id" value="{{ product['product_id'] }}">
+    <button type="submit" class="btn cart-btn">🛒 Add to Cart</button>
+</form>
+
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+	</body>
+</html>

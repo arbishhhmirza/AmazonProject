@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .cart-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      margin-bottom: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .cart-item img {
+      width: 100px;
+      height: auto;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+    .item-info {
+      flex-grow: 1;
+    }
+    .item-info h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #222;
+    }
+    .item-info p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .buttons a button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn {
+      background-color: #3498db;
+      color: white;
+    }
+    .clear-btn {
+      background-color: #e74c3c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Your Shopping Cart</h1>
+
+  <div class="cart-container">
+    {% if cart %}
+      {% for item in cart %}
+        <div class="cart-item">
+          <img src="{{ item['img_link'] }}" alt="{{ item['product_name'] }}">
+          <div class="item-info">
+            <h3>{{ item['product_name'] }}</h3>
+            <p><strong>Price:</strong> ₹{{ item['price'] }}</p>
+            <p><strong>Rating:</strong> ⭐ {{ item['rating'] }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align:center; font-size: 18px;">Your cart is empty.</p>
+    {% endif %}
+  </div>
+
+  <div class="buttons">
+    <a href="{{ url_for('home') }}"><button class="back-btn">⬅ Back to Products</button></a>
+    <a href="{{ url_for('clear_cart') }}"><button class="clear-btn">🗑 Clear Cart</button></a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+
+venv\Script\activate
+python manage.py runserver

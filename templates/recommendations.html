@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommended Products</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+        h2 {
+            text-align: center;
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            width: 220px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+        .card h4 {
+            margin: 10px 0 5px;
+            font-size: 16px;
+        }
+        .card p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Recommended Products Similar to "{{ product_name }}"</h2>
+
+    <div class="grid">
+        {% for product in recommendations %}
+        <div class="card">
+            <img src="{{ product.get('img_link', '') }}" alt="{{ product.get('product_name', '') }}">
+            <h4>{{ product.get('product_name', '') }}</h4>
+            <p><strong>₹{{ product.get('discounted_price', 'N/A') }}</strong></p>
+            <p>⭐ {{ product.get('rating', 'N/A') }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <br><center><a href="{{ url_for('home') }}">← Back to Home</a></center>
+
+</body>
+</html>

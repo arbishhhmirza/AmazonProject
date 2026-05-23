@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Recommendations</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+        h2 {
+            text-align: center;
+        }
+        ul {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            list-style-type: none;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+        li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Recommendations for User ID: {{ user_id }}</h2>
+
+    <ul>
+        {% for name, score in recommendations %}
+            <li>{{ name }} — Predicted Rating: {{ score }}</li>
+        {% endfor %}
+    </ul>
+
+    <br><center><a href="/">← Back to Home</a></center>
+
+</body>
+</html>
+***********************************************code for python-
+@app.route('/user_recommend', methods=['POST'])
+def user_recommend():
+    if 'user_id' not in session:
+        return redirect(url_for('login_page'))  # ✅ redirect if not logged in
+
+    user_id = request.form.get('user_id')
+    recommendations = get_user_recommendations(user_id)
+
+    if not recommendations:
+        message = "User not found or no recommendations available."
+        return render_template('index.html', message=message)
+
+    return render_template('user_recommendations.html',
+                           user_id=user_id,
+                           recommendations=recommendations)
